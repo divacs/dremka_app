@@ -4,6 +4,44 @@ Najnoviji unos je uvek na vrhu. Claude dodaje unos posle svakog taska, a ja posl
 
 ---
 
+### Korak 01 – Struktura rešenja
+**Datum:** 2026-12-26
+**Pravila iz specifikacije:** nema (tehnička osnova)
+
+**Šta je urađeno**
+- .NET 10 rešenje sa slojevima Api, Application, Domain i Infrastructure i projektom za testove.
+- PostgreSQL 17 i Mailpit u `docker-compose.yml`, a tajne u `.env` i user-secrets.
+- Osnova za sledeće taskove: `Result`, `Error`, `ICommandHandler`, `IQueryHandler`, `IClock` i automatska registracija handlera.
+- `GET /health` koji proverava bazu.
+
+**Kako radi (jednostavno objašnjeno)**
+Kad stigne `GET /health`, API pokreće `DatabaseHealthCheck`, koji bazi šalje `SELECT 1`. Ako baza odgovori, vraća se 200, a ako ne, 503. Detalji greške idu samo u log.
+
+**Važni fajlovi**
+- `src/Dremka.Api/Program.cs` – sastavlja aplikaciju
+- `src/Dremka.Application/DependencyInjection.cs` – pronalazi i registruje handlere
+- `src/Dremka.Infrastructure/DependencyInjection.cs` – baza, sat i provera baze
+- `src/Dremka.Domain/Common/Result.cs` – uspeh ili očekivana greška
+
+**Tehničke odluke i zašto**
+- `Result` i `Error` su u Domain-u, a ne u Application-u, jer će ih vraćati entiteti, a Domain ne sme da zavisi od spoljnih slojeva.
+- Bez konekcionog stringa aplikacija staje odmah pri pokretanju, sa jasnom porukom.
+- PostgreSQL je na lokalnom portu 5434, jer su 5432 i 5433 zauzeti.
+
+**Kako se proverava**
+- Testovi: `dotnet test` (10 testova: `Result`, registracija handlera, reference projekata)
+- Ručno: `curl.exe -i http://localhost:5217/health` vraća 200; posle `docker compose stop postgres` vraća 503
+
+**Problemi i kako su rešeni**
+- NuGet je povukao Microsoft pakete verzije 11; vraćeni su na 10.0.16.
+
+**Detaljna lekcija:** [01-struktura-resenja.md](ucenje/01-struktura-resenja.md)
+
+**Moje beleške** *(popunjavam ja)*
+-
+
+---
+
 ## Šablon (kopiraj za novi unos)
 
 ### Korak XX – Naziv taska

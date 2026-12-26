@@ -11,7 +11,7 @@ Status: `[ ]` nije počelo · `[~]` u radu · `[x]` gotovo
 ## DEO 1 – BACKEND (.NET 10, EF Core, PostgreSQL, Identity, MailKit, Hangfire)
 
 ### Faza 0 – Osnova
-- [ ] **01 Struktura rešenja** – Api/Application/Domain/Infrastructure/Tests, docker-compose sa PostgreSQL i Mailpit, `/health`. *Gotovo kad:* `docker compose up` + `dotnet run` rade, `/health` vraća 200.
+- [x] **01 Struktura rešenja** – Api/Application/Domain/Infrastructure/Tests, docker-compose sa PostgreSQL i Mailpit, `/health`. *Gotovo kad:* `docker compose up` + `dotnet run` rade, `/health` vraća 200.
 - [ ] **02 EF Core i PostgreSQL** – AppDbContext, bazni entitet (Id, CreatedAt, UpdatedAt), snake_case, prva migracija (OP-02). *Gotovo kad:* migracija prolazi na praznu bazu.
 - [ ] **03 Greške, logovanje, OpenAPI** – ProblemDetails, FluentValidation, Serilog, OpenAPI + Swagger UI. *Gotovo kad:* loš zahtev vraća 400 sa listom grešaka.
 - [ ] **04 Lokalizacija SR/EN** (UN-07, OP-03). *Gotovo kad:* ista greška stiže na SR ili EN.

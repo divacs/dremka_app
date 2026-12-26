@@ -9,4 +9,4 @@ Kratak dnevni pregled je u `docs/DEVLOG.md`, a ovde su detaljna objašnjenja kod
 | Task | Lekcija | Novi pojmovi |
 |---|---|---|
 | 00 | [Arhitektura i paterni](00-arhitektura.md) | Clean Architecture, modularni monolit, CQRS, Result, DI, Minimal API |
-| 01 | *(još nije urađeno)* | |
+| 01 | [Struktura rešenja](01-struktura-resenja.md) | health check, user-secrets, životni vek servisa, Directory.Build.props, refleksija |
