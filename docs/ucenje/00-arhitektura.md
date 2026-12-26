@@ -136,12 +136,94 @@ public Result<SleepEntry> AddSleep(DateTimeOffset start, DateTimeOffset? end)
 **Granica:** jednostavni CRUD (npr. podešavanja) ne treba da glumi bogat domen.
 
 ### 4.6 Minimal API endpointi grupisani po funkciji
+
+**Šta je šta**
+- **Kontroler** je klasa koja nasleđuje `ControllerBase`. Njene metode (akcije) obrađuju zahteve, a adrese se zadaju atributima.
+- **Minimal API** povezuje adresu direktno sa funkcijom, npr. `MapPost("/sleep", LogSleep)`. Klasa kontrolera nije potrebna.
+
+**Isti endpoint na dva načina**
+
+`POST /sleep` dolazi u tasku 16, pa je ovo plan, a ne postojeći kod. Oba primera pozivaju isti handler.
+
+Minimal API, kako radimo u Dremki:
 ```csharp
-var sleep = app.MapGroup("/sleep").RequireAuthorization().WithTags("Sleep");
-sleep.MapPost("/", LogSleepEndpoint.Handle);
-sleep.MapGet("/today", GetTodayEndpoint.Handle);
+public static class SleepEndpoints
+{
+    public static IEndpointRouteBuilder MapSleepEndpoints(this IEndpointRouteBuilder app)
+    {
+        var sleep = app.MapGroup("/sleep").RequireAuthorization().WithTags("Sleep");
+        sleep.MapPost("/", LogSleep);
+        return app;
+    }
+
+    private static async Task<IResult> LogSleep(
+        LogSleepCommand command,
+        ICommandHandler<LogSleepCommand, Guid> handler,
+        CancellationToken ct)
+    {
+        var result = await handler.Handle(command, ct);
+
+        return result.IsSuccess
+            ? Results.Created($"/sleep/{result.Value}", result.Value)
+            : Results.Problem(title: result.Error.Code, detail: result.Error.Message, statusCode: 409);
+    }
+}
 ```
-Svaka funkcija ima svoj `SleepEndpoints.cs` sa metodom `MapSleepEndpoints()`. **Zašto:** manje koda nego kontroleri, moderan .NET stil, Swagger radi isto.
+
+Kontroler:
+```csharp
+[ApiController]
+[Route("sleep")]
+[Authorize]
+[Tags("Sleep")]
+public sealed class SleepController(ICommandHandler<LogSleepCommand, Guid> handler) : ControllerBase
+{
+    [HttpPost]
+    public async Task<IActionResult> LogSleep(LogSleepCommand command, CancellationToken ct)
+    {
+        var result = await handler.Handle(command, ct);
+
+        return result.IsSuccess
+            ? Created($"/sleep/{result.Value}", result.Value)
+            : Problem(title: result.Error.Code, detail: result.Error.Message, statusCode: 409);
+    }
+}
+```
+Radi jednostavnosti, ovde svaka greška vraća 409. U pravom kodu status će zavisiti od vrste greške.
+
+**Šta već postoji:** `src/Dremka.Api/Health/HealthEndpoints.cs` iz taska 01 prati isti patern:
+```csharp
+public static IEndpointRouteBuilder MapHealthEndpoints(this IEndpointRouteBuilder app)
+{
+    app.MapHealthChecks("/health");
+    return app;
+}
+```
+Razlika: nema `MapGroup`, jer je to samo jedna adresa, i nema handlera, jer provera baze nije poslovna radnja.
+
+**Šta je isto u oba pristupa**
+
+| Tema | Minimal API | Kontroler |
+|---|---|---|
+| Autorizacija | `RequireAuthorization()` | `[Authorize]` |
+| Validacija | FluentValidation (task 03) | FluentValidation; `[ApiController]` uz to sam vraća 400 za neispravan model |
+| DI | parametar funkcije | konstruktor ili parametar akcije |
+| OpenAPI/Swagger | podržano | podržano |
+| Middleware | isti | isti |
+
+**Zašto Minimal API**
+- Manje koda oko same radnje.
+- Prirodno se slaže sa feature folderima: jedna funkcija, jedan `<Funkcija>Endpoints.cs`.
+- Endpoint ostaje tanak: primi zahtev, pozove handler, vrati odgovor. Tako se lakše primeti kad logika „procuri“ u API. Ni Minimal API to ne sprečava sam, pa pravilo i dalje moramo da poštujemo.
+- Microsoft ga preporučuje za nove projekte.
+
+**Kada bi kontroleri bili bolji**
+- Tim ili postojeći projekat ih već koristi.
+- Potrebni su MVC filteri, napredno vezivanje modela (`IModelBinder`), OData ili JsonPatch.
+
+**Šta reći na intervjuu:** „Izabrala sam Minimal API jer su moji endpointi tanki, a logika je u handlerima. Znam i kontrolere: autorizacija, DI i middleware rade isto, pa bi prelazak promenio samo spoljni sloj.“
+
+Detaljno poređenje: [Microsoft: Choose between controller-based APIs and minimal APIs](https://learn.microsoft.com/aspnet/core/fundamentals/apis)
 
 ### 4.7 Posebni paterni tamo gde trebaju
 | Patern | Gde | Zašto |
@@ -187,6 +269,7 @@ Posle taska 01, otvori rešenje i proveri reference projekata: `Dremka.Domain` n
 3. Zašto nisi koristila generički repository?
 4. Kada baciti izuzetak, a kada vratiti Result?
 5. Zašto nema MediatR-a i šta si napravila umesto njega?
+6. Šta je Minimal API i po čemu se razlikuje od kontrolera?
 
 <details><summary>Odgovori</summary>
 
@@ -195,6 +278,7 @@ Posle taska 01, otvori rešenje i proveri reference projekata: `Dremka.Domain` n
 3. DbContext je već repository i unit of work; generički sloj bi sakrio Include i projekcije.
 4. Izuzetak za neočekivane kvarove; Result za očekivane poslovne ishode (preklapanje, nema prava pristupa paketu).
 5. Licenca i jasnoća: dva mala interfejsa `ICommandHandler` i `IQueryHandler`, registrovana u DI.
+6. Minimal API povezuje adresu direktno sa funkcijom, a kontroler grupiše akcije u klasu koja nasleđuje `ControllerBase`. Autorizacija, DI, OpenAPI i middleware rade u oba. Minimal API traži manje koda i odgovara tankim endpointima; kontroleri su bolji kad ih tim već koristi ili kad trebaju MVC filteri i napredno vezivanje modela.
 
 </details>
 

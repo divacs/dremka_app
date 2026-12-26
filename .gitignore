@@ -480,3 +480,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Privremeni fajlovi skripte za PDF lekcija
+tools/.tmp/

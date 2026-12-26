@@ -4,6 +4,42 @@ Najnoviji unos je uvek na vrhu. Claude dodaje unos posle svakog taska, a ja posl
 
 ---
 
+### Dopuna – Lekcije, odgovori za intervju i PDF
+**Datum:** 2026-12-26
+**Pravila iz specifikacije:** nema (dokumentacija)
+
+**Šta je urađeno**
+- Nova lekcija o radu sa granama (00a) i kratka lekcija o PDF skripti (00c).
+- Lekcija 00 poredi Minimal API i kontrolere na istom primeru.
+- Pitanja u `INTERVJU.md` imaju odgovore, sa oznakom šta je urađeno, a šta je plan.
+- Skripta `tools/lessons-pdf.ps1` pravi jedan PDF od svih lekcija.
+- Ispravljeni brojevi koraka u delu 3 dokumenta `INTERVJU.md`.
+
+**Kako radi (jednostavno objašnjeno)**
+Skripta spoji lekcije u jedan privremeni fajl, otvori sve odgovore i preko `md-to-pdf` i Chrome-a ili Edge-a napravi PDF. Nova lekcija se uključuje sama.
+
+**Važni fajlovi**
+- `tools/lessons-pdf.ps1` – pravi PDF
+- `docs/ucenje/Dremka-lekcije.pdf` – rezultat
+
+**Tehničke odluke i zašto**
+- Verzija `md-to-pdf` je fiksirana na 5.2.5, da nova verzija ne pokvari PDF.
+- Koristi se već instaliran pregledač, da se ne preuzima još jedan.
+- PDF je u Gitu, kao i lekcije. Mana: svaka verzija povećava istoriju.
+
+**Kako se proverava**
+- Ručno: `powershell -ExecutionPolicy Bypass -File tools/lessons-pdf.ps1`; PDF se otvara, sadrži sve lekcije i odgovori se vide
+
+**Problemi i kako su rešeni**
+- `md-to-pdf` je čekao ulaz sa tastature kad skriptu pokreće drugi program, pa se zaglavio. Skripta mu sada prosleđuje prazan ulaz.
+
+**Detaljna lekcija:** [00a-git-grane.md](ucenje/00a-git-grane.md), [00c-pdf-lekcija.md](ucenje/00c-pdf-lekcija.md)
+
+**Moje beleške** *(popunjavam ja)*
+-
+
+---
+
 ### Korak 01 – Struktura rešenja
 **Datum:** 2026-12-26
 **Pravila iz specifikacije:** nema (tehnička osnova)
