@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Dremka.Application\Dremka.Application.csproj" />
+    <ProjectReference Include="..\Dremka.Infrastructure\Dremka.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <UserSecretsId>fdddc527-71a1-4089-99a0-526c5da1ccd8</UserSecretsId>
+  </PropertyGroup>
+
+</Project>

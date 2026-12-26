@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Dremka.Api/Dremka.Api.csproj" />
+    <Project Path="src/Dremka.Application/Dremka.Application.csproj" />
+    <Project Path="src/Dremka.Domain/Dremka.Domain.csproj" />
+    <Project Path="src/Dremka.Infrastructure/Dremka.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Dremka.Tests/Dremka.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,28 @@
+name: dremka
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?Nedostaje u .env}
+      POSTGRES_USER: ${POSTGRES_USER:?Nedostaje u .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Nedostaje u .env}
+    ports:
+      # 127.0.0.1: baza je dostupna samo sa ovog računara, ne iz lokalne mreže
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:1025:1025" # SMTP
+      - "127.0.0.1:8025:8025" # web prikaz
+
+volumes:
+  postgres-data:
