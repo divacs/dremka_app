@@ -12,23 +12,24 @@ Najnoviji unos je uvek na vrhu. Claude dodaje unos posle svakog taska, a ja posl
 - Nova lekcija o radu sa granama (00a) i kratka lekcija o PDF skripti (00c).
 - Lekcija 00 poredi Minimal API i kontrolere na istom primeru.
 - Pitanja u `INTERVJU.md` imaju odgovore, sa oznakom šta je urađeno, a šta je plan.
-- Skripta `tools/lessons-pdf.ps1` pravi jedan PDF od svih lekcija.
+- Skripta `tools/lessons-pdf.ps1` pravi PDF od svih lekcija i poseban PDF za intervju.
+- Lekcije, intervju i PDF-ovi su samo lokalni i Git ih ignoriše.
 - Ispravljeni brojevi koraka u delu 3 dokumenta `INTERVJU.md`.
 
 **Kako radi (jednostavno objašnjeno)**
-Skripta spoji lekcije u jedan privremeni fajl, otvori sve odgovore i preko `md-to-pdf` i Chrome-a ili Edge-a napravi PDF. Nova lekcija se uključuje sama.
+Skripta spoji lekcije u privremeni fajl, otvori sve odgovore i preko `md-to-pdf` i Chrome-a ili Edge-a napravi PDF-ove. Nova lekcija se uključuje sama.
 
 **Važni fajlovi**
 - `tools/lessons-pdf.ps1` – pravi PDF
-- `docs/ucenje/Dremka-lekcije.pdf` – rezultat
+- `docs/ucenje/Dremka-lekcije.pdf` i `docs/Dremka-intervju.pdf` – rezultat
 
 **Tehničke odluke i zašto**
 - Verzija `md-to-pdf` je fiksirana na 5.2.5, da nova verzija ne pokvari PDF.
 - Koristi se već instaliran pregledač, da se ne preuzima još jedan.
-- PDF je u Gitu, kao i lekcije. Mana: svaka verzija povećava istoriju.
+- Lekcije i intervju nisu u Gitu jer su lične beleške. Mana: GitHub ih ne čuva, pa im treba posebna kopija.
 
 **Kako se proverava**
-- Ručno: `powershell -ExecutionPolicy Bypass -File tools/lessons-pdf.ps1`; PDF se otvara, sadrži sve lekcije i odgovori se vide
+- Ručno: `powershell -ExecutionPolicy Bypass -File tools/lessons-pdf.ps1`; otvaraju se oba PDF-a i odgovori se vide
 
 **Problemi i kako su rešeni**
 - `md-to-pdf` je čekao ulaz sa tastature kad skriptu pokreće drugi program, pa se zaglavio. Skripta mu sada prosleđuje prazan ulaz.

@@ -60,5 +60,4 @@ Podaci u bazi ostaju. `docker compose down -v` briše i bazu.
 ## Dokumentacija
 - [Pravila rada](AGENTS.md)
 - [Lista taskova](docs/TASKS.md)
-- [Lekcije](docs/ucenje/README.md)
 - [Dnevnik razvoja](docs/DEVLOG.md)

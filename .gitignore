@@ -483,3 +483,8 @@ $RECYCLE.BIN/
 
 # Privremeni fajlovi skripte za PDF lekcija
 tools/.tmp/
+
+# Lične beleške za učenje i intervju: samo lokalno
+docs/ucenje/
+docs/INTERVJU.md
+docs/Dremka-intervju.pdf
