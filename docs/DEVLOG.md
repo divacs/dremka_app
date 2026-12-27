@@ -4,6 +4,42 @@ Najnoviji unos je uvek na vrhu. Claude dodaje unos posle svakog taska, a ja posl
 
 ---
 
+### Korak 01c – Sitne popravke posle pregleda
+**Datum:** 2026-12-27
+**Pravila iz specifikacije:** nema (tehnička osnova)
+
+**Šta je urađeno**
+- Dodat je `Result` bez vrednosti, za radnje koje nemaju šta da vrate, sa tri testa.
+- Mailpit u `docker-compose.yml` je fiksiran na `v1.35.1` umesto `latest`.
+- Lekcija 01, deo 4.6, sada opisuje registraciju po funkciji i `IUnitOfWork`; `Result` je objašnjen u lekcijama 00 (4.4) i 01 (4.7).
+- `AGENTS.md` dozvoljava da metoda servisa vrati i `Result`.
+
+**Kako radi (jednostavno objašnjeno)**
+Radnja koja vraća podatak koristi `Result<T>`, a radnja kao što je brisanje koristi `Result`: uspeh ili greška sa šifrom.
+
+**Važni fajlovi**
+- `src/Dremka.Domain/Common/Result.cs` – obe klase
+- `tests/Dremka.Tests/Unit/ResultTests.cs` – testovi za obe
+- `docker-compose.yml` – verzija Mailpit-a
+
+**Tehničke odluke i zašto**
+- **Mailpit ima tačnu verziju** jer `latest` nije verzija, nego oznaka koja se pomera. Dva računara bi mogla da imaju različit Mailpit, a okruženje da se promeni bez ijedne izmene u Gitu. Sada se nova verzija vidi u diff-u i lako se vraća. Mana: podižemo je ručno.
+- `Result<T>` ne nasleđuje `Result`, da se vrednost ne bi greškom izgubila.
+
+**Kako se proverava**
+- Testovi: `dotnet test` (12 testova)
+- Ručno: `docker compose up -d mailpit`, pa otvori http://localhost:8025
+
+**Problemi i kako su rešeni**
+- PDF skripta je pala: u konzoli sa UTF-8 PowerShell u „prazan“ ulaz upiše BOM, pa je `md-to-pdf` pretvorio njega umesto lekcija. Ulaz je sada `NUL`.
+
+**Detaljna lekcija:** [00-arhitektura.md](ucenje/00-arhitektura.md) (deo 4.4), [01-struktura-resenja.md](ucenje/01-struktura-resenja.md) (delovi 4.6 i 4.7), [00c-pdf-lekcija.md](ucenje/00c-pdf-lekcija.md) (deo o problemima)
+
+**Moje beleške** *(popunjavam ja)*
+-
+
+---
+
 ### Korak 01b – Prelazak na Opciju A
 **Datum:** 2026-12-27
 **Pravila iz specifikacije:** nema (tehnička osnova)

@@ -21,7 +21,7 @@ Detaljno objašnjenje: `docs/ucenje/00-arhitektura.md`, odluka: `docs/odluke/002
   - `Infrastructure/<Funkcija>/` – `<Funkcija>Repository` nad EF Core-om.
   - `Api/Endpoints/<Funkcija>Endpoints.cs` – Minimal API, `MapGroup` po funkciji.
 - Zajedničko: `Domain/Common/` sadrži `Result` i `Error` (vraćaju ih i entiteti), a `Application/Common/` `IClock` i `IUnitOfWork`.
-- Jedan servis po funkciji; metode vraćaju `Result<T>`. Ako servis pređe oko 300 redova, predloži mi podelu (npr. `SleepService` i `SleepStatsService`).
+- Jedan servis po funkciji; metode vraćaju `Result<T>`, ili `Result` kad nema vrednosti. Ako servis pređe oko 300 redova, predloži mi podelu (npr. `SleepService` i `SleepStatsService`).
 - Repository je **specifičan**, sa konkretnim metodama (npr. `GetForDay`, `HasOverlap`), **nikad generički `IRepository<T>`**. Upiti za čitanje koriste `AsNoTracking()` i projekciju u DTO.
 - Izmene čuva servis preko `IUnitOfWork.SaveChangesAsync`, ne repository. `AppDbContext` implementira `IUnitOfWork`.
 - **Bez MediatR-a i bez handlera** (`ICommandHandler`, `IQueryHandler`).
