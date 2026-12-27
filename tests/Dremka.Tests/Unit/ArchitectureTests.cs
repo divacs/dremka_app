@@ -2,7 +2,7 @@ using System.Xml.Linq;
 
 namespace Dremka.Tests.Unit;
 
-/// <summary>Čuva pravilo da zavisnosti idu samo ka unutra (docs/odluke/001-arhitektura.md).</summary>
+/// <summary>Čuva pravila arhitekture (docs/odluke/002-opcija-a-servisi-i-repository.md).</summary>
 public class ArchitectureTests
 {
     [Theory]
@@ -24,6 +24,23 @@ public class ArchitectureTests
     {
         Assert.Empty(ReadIncludes("Dremka.Domain", "PackageReference"));
     }
+
+    [Fact]
+    public void Application_nema_handlere_ni_genericki_repository()
+    {
+        var forbidden = typeof(Dremka.Application.DependencyInjection).Assembly.GetTypes()
+            .Where(type => IsHandler(type) || IsGenericRepository(type))
+            .Select(type => type.FullName);
+
+        Assert.Empty(forbidden);
+    }
+
+    // Generički tip u refleksiji ima sufiks sa brojem parametara, npr. IRepository`1.
+    private static bool IsHandler(Type type) =>
+        type.Name.Split('`')[0].EndsWith("Handler", StringComparison.Ordinal);
+
+    private static bool IsGenericRepository(Type type) =>
+        type.IsGenericTypeDefinition && type.Name.Split('`')[0].EndsWith("Repository", StringComparison.Ordinal);
 
     // Čita se .csproj, jer kompajler izbacuje nekorišćene reference iz gotovog .dll fajla.
     private static IEnumerable<string> ReadIncludes(string project, string element)

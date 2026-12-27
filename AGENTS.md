@@ -13,14 +13,21 @@ Specifikacija: `docs/spec.pdf`. Pravila imaju šifre (npr. BE-03, PL-12) i na nj
 - `tests/Dremka.Tests` – unit i integracioni testovi (Testcontainers)
 
 ## Arhitektura i paterni
-Detaljno objašnjenje: `docs/ucenje/00-arhitektura.md`, odluka: `docs/odluke/001-arhitektura.md`. Obavezno:
+Detaljno objašnjenje: `docs/ucenje/00-arhitektura.md`, odluka: `docs/odluke/002-opcija-a-servisi-i-repository.md`. Obavezno:
 - Zavisnosti samo ka unutra: Api → Application → Domain; Infrastructure implementira interfejse iz Application-a. Domain nema nijednu referencu.
-- Feature folderi: `Application/<Funkcija>/<Radnja>/` sa komandom ili upitom, handlerom i validatorom.
-- Komande i upiti preko sopstvenih `ICommandHandler<,>` i `IQueryHandler<,>`. **Ne koristi MediatR.**
-- **Bez generičkog repository-ja**; pristup bazi preko `IAppDbContext`. Upiti koriste `AsNoTracking()` i projekciju u DTO.
-- Poslovne greške vraćaj kao `Result` sa šifrom (npr. `BE03.Overlap`), ne kao izuzetak. Api ih pretvara u ProblemDetails.
-- Važna pravila žive u entitetima (bogat domen), ne u endpointima.
-- Minimal API endpointi grupisani po funkciji (`MapGroup`), jedan `<Funkcija>Endpoints.cs` po funkciji. Iz API-ja nikad ne vraćaj entitet, uvek DTO.
+- Kod je složen po funkcijama, sa istim imenom foldera u svakom sloju:
+  - `Domain/<Funkcija>/` – entiteti i važna poslovna pravila u njima (bogat domen).
+  - `Application/<Funkcija>/` – `I<Funkcija>Service` i `<Funkcija>Service`, `<Funkcija>Dtos.cs` (request i response kao `record`), `I<Funkcija>Repository`, validatori (FluentValidation).
+  - `Infrastructure/<Funkcija>/` – `<Funkcija>Repository` nad EF Core-om.
+  - `Api/Endpoints/<Funkcija>Endpoints.cs` – Minimal API, `MapGroup` po funkciji.
+- Zajedničko: `Domain/Common/` sadrži `Result` i `Error` (vraćaju ih i entiteti), a `Application/Common/` `IClock` i `IUnitOfWork`.
+- Jedan servis po funkciji; metode vraćaju `Result<T>`. Ako servis pređe oko 300 redova, predloži mi podelu (npr. `SleepService` i `SleepStatsService`).
+- Repository je **specifičan**, sa konkretnim metodama (npr. `GetForDay`, `HasOverlap`), **nikad generički `IRepository<T>`**. Upiti za čitanje koriste `AsNoTracking()` i projekciju u DTO.
+- Izmene čuva servis preko `IUnitOfWork.SaveChangesAsync`, ne repository. `AppDbContext` implementira `IUnitOfWork`.
+- **Bez MediatR-a i bez handlera** (`ICommandHandler`, `IQueryHandler`).
+- DI registracija po funkciji: `Add<Funkcija>Feature()` u Application-u za servis i validatore, a repository se registruje u Infrastructure-u.
+- Poslovne greške vraćaj kao `Result` sa šifrom (npr. `BE03.Overlap`), ne kao izuzetak.
+- Endpoint samo pozove servis i pretvori `Result` u odgovor (ProblemDetails za greške). Iz API-ja nikad ne vraćaj entitet, uvek DTO.
 - Vreme samo preko `IClock`, nikad `DateTime.Now` / `DateTimeOffset.UtcNow` direktno.
 - Strategy za plaćanja (`IBillingProvider`), Inbox za webhookove, Options pattern za konfiguraciju.
 - Ako task traži odstupanje od ovoga, prvo me pitaj.

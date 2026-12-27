@@ -4,6 +4,43 @@ Najnoviji unos je uvek na vrhu. Claude dodaje unos posle svakog taska, a ja posl
 
 ---
 
+### Korak 01b – Prelazak na Opciju A
+**Datum:** 2026-12-27
+**Pravila iz specifikacije:** nema (tehnička osnova)
+
+**Šta je urađeno**
+- Umesto handlera koristimo jedan servis po funkciji i specifične repository-je, složene po funkcijama.
+- Obrisani su `ICommandHandler`, `IQueryHandler` i njihova automatska registracija; dodat je `IUnitOfWork`.
+- `IClock` je premešten u `Application/Common`, a `HealthEndpoints` u `Api/Endpoints`.
+- Usklađeni su `AGENTS.md`, `PROMPTOVI.md`, lekcije 00 i 01 i odgovori za intervju.
+
+**Kako radi (jednostavno objašnjeno)**
+Endpoint poziva servis, servis proverava pravila i koristi repository, a izmene čuva preko `IUnitOfWork`. Za sada postoji samo osnova; prvi servis dolazi sa prvom funkcijom. `/health` radi kao i pre.
+
+**Važni fajlovi**
+- `src/Dremka.Application/Common/IUnitOfWork.cs` – čuvanje izmena jedne radnje
+- `src/Dremka.Application/DependencyInjection.cs` – mesto gde se dodaju funkcije
+- `tests/Dremka.Tests/Unit/ArchitectureTests.cs` – čuva pravila arhitekture
+
+**Tehničke odluke i zašto**
+- Odluka [002](odluke/002-opcija-a-servisi-i-repository.md) zamenjuje 001: poznatiji paterni i manje fajlova.
+- `Result` i `Error` ostaju u Domain-u, jer ih vraćaju i entiteti.
+- Repository se registruje u Infrastructure-u, jer Application ne sme da vidi njegovu klasu.
+
+**Kako se proverava**
+- Testovi: `dotnet test` (9 testova; dva za handlere su obrisana, jedan za arhitekturu je dodat)
+- Ručno: `curl.exe -i http://localhost:5217/health` vraća 200
+
+**Problemi i kako su rešeni**
+- Prelazak na `master` je zamenio lokalne lekcije i `INTERVJU.md` starijim verzijama, jer ih `master` još prati, a nova grana ignoriše. Vraćeni su iz commita `291486d`. Dok se ovo ne spoji u `master`, pre prelaska na njega treba napraviti kopiju.
+
+**Detaljna lekcija:** [00-arhitektura.md](ucenje/00-arhitektura.md), [01-struktura-resenja.md](ucenje/01-struktura-resenja.md) (deo 11a)
+
+**Moje beleške** *(popunjavam ja)*
+-
+
+---
+
 ### Dopuna – Lekcije, odgovori za intervju i PDF
 **Datum:** 2026-12-26
 **Pravila iz specifikacije:** nema (dokumentacija)

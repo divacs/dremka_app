@@ -1,4 +1,4 @@
-using Dremka.Application.Abstractions;
+using Dremka.Application.Common;
 using Dremka.Infrastructure.Health;
 using Dremka.Infrastructure.Time;
 using Microsoft.Extensions.Configuration;

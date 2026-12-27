@@ -35,7 +35,7 @@ Uradi task 01 iz docs/TASKS.md. Pravila su u AGENTS.md, specifikacija u docs/spe
 
 Napravi .NET 10 rešenje Dremka sa projektima: Dremka.Api (ASP.NET Core Web API), Dremka.Application, Dremka.Domain, Dremka.Infrastructure i Dremka.Tests (xUnit). Reference: Api → Application, Infrastructure; Infrastructure → Application; Application → Domain.
 Dodaj docker-compose.yml sa PostgreSQL 17 i Mailpit (SMTP 1025, UI 8025). Konekcioni string i lozinke idu u user-secrets / .env (dodaj .env.example, a .env u .gitignore), nikad u appsettings.
-U Application dodaj osnovu: Result i Error, ICommandHandler i IQueryHandler, IClock, kao i registraciju handlera u DI. Dodaj endpoint GET /health koji vraća 200 i proverava bazu. Dodaj .gitignore, .editorconfig i Directory.Build.props (nullable, TreatWarningsAsErrors).
+U Application dodaj osnovu: Result i Error, IClock i IUnitOfWork, kao i registraciju servisa i repository-ja po funkciji u DI. Dodaj endpoint GET /health koji vraća 200 i proverava bazu. Dodaj .gitignore, .editorconfig i Directory.Build.props (nullable, TreatWarningsAsErrors).
 U README.md upiši kako se pokreće lokalno.
 
 Prvo mi pokaži plan (struktura foldera i fajlovi), pa sačekaj moje odobrenje. Na kraju pokreni build, proveri /health i dopiši unos u docs/DEVLOG.md i napiši lekciju u docs/ucenje/ po šablonu.
@@ -152,7 +152,7 @@ Uradi task 12 iz docs/TASKS.md: Staratelji.
 Šta treba: pozivi, uloge, prenos vlasništva.
 Pre plana pročitaj u docs/spec.pdf pravila UN-02 – UN-06.
 Gotovo kad: tuđa beba vraća 404.
-Svaki upit i komanda mora da proveri da korisnica ima pravo na tu bebu. Tuđa beba vraća 404, ne 403, da se ne otkrije da postoji. Napravi jedno zajedničko mesto za tu proveru.
+Svaka metoda servisa mora da proveri da korisnica ima pravo na tu bebu. Tuđa beba vraća 404, ne 403, da se ne otkrije da postoji. Napravi jedno zajedničko mesto za tu proveru.
 
 Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
 ```

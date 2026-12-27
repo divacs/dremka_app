@@ -1,6 +1,6 @@
 # 001 – Arhitektura: modularni monolit po Clean Architecture
 
-**Datum:** 2026-12-21 · **Status:** prihvaćeno
+**Datum:** 2026-12-21 · **Status:** zamenjeno odlukom [002](002-opcija-a-servisi-i-repository.md)
 
 ## Kontekst
 Jedna osoba razvija backend za Dremku (.NET 10, PostgreSQL). Potrebno je da poslovna pravila budu lako testirana, da kod bude razumljiv i da se funkcije ne mešaju.

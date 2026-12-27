@@ -1,4 +1,4 @@
-namespace Dremka.Application.Abstractions;
+namespace Dremka.Application.Common;
 
 /// <summary>Jedini izvor trenutnog vremena, da testovi mogu da ga pomeraju.</summary>
 public interface IClock

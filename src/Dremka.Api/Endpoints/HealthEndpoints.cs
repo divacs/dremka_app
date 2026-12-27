@@ -1,4 +1,4 @@
-namespace Dremka.Api.Health;
+namespace Dremka.Api.Endpoints;
 
 public static class HealthEndpoints
 {

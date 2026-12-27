@@ -1,4 +1,4 @@
-using Dremka.Api.Health;
+using Dremka.Api.Endpoints;
 using Dremka.Application;
 using Dremka.Infrastructure;
 
