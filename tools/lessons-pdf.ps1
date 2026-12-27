@@ -143,8 +143,8 @@ try {
 
     Write-Host "Pravim dva PDF-a: lekcije ($($files.Count) dokumenata) i intervju..."
     Push-Location $tempDir
-    # Alat čita stdin do kraja; prazan ulaz ga zatvara, inače bi skripta mogla da čeka zauvek.
-    try { @() | & npx.cmd --yes $toolPackage lekcije.md intervju.md --config-file config.json }
+    # Alat prvo čita stdin. NUL je zaista prazan; PowerShell pipe ume da pošalje BOM, pa bi alat pretvorio njega umesto fajlova.
+    try { & cmd.exe /d /c "npx.cmd --yes $toolPackage lekcije.md intervju.md --config-file config.json < NUL" }
     finally { Pop-Location }
 
     $missing = $outputs.Keys | Where-Object { -not (Test-Path -LiteralPath (Join-Path $tempDir $_)) }
