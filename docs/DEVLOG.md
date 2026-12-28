@@ -4,6 +4,39 @@ Najnoviji unos je uvek na vrhu. Claude dodaje unos posle svakog taska, a ja posl
 
 ---
 
+### Korak 01e – Plan rada u fazama A–E
+**Datum:** 2026-12-28
+**Pravila iz specifikacije:** nema (plan rada)
+
+**Šta je urađeno**
+- `TASKS.md` i `PROMPTOVI.md` su preuređeni u pet faza; brojevi taskova su ostali isti.
+- Podeljeni su taskovi 28 (28a, 28c), 54 (54a, 54b) i 57 (57a, 57b), a nov je D-LN za lokalne podsetnike.
+- Task 40 dobija `Beta.AllUsersPlus`: dok plaćanje ne proradi, svi imaju Plus.
+- `AGENTS.md` ima odeljak „Faze projekta“ i pravilo da se faze ne preskaču.
+
+**Kako radi (jednostavno objašnjeno)**
+Prvo nastaje web verzija i ide na server, a zatim se dodaju mobilna aplikacija, push i plaćanje. Task se bira po redosledu u `TASKS.md`, a ne po broju.
+
+**Važni fajlovi**
+- `docs/TASKS.md` – faze i redosled
+- `docs/PROMPTOVI.md` – promptovi istim redom
+- `docs/odluke/003-faze-projekta.md` – obrazloženje
+
+**Tehničke odluke i zašto**
+- Notifikacije idu preko `INotificationSender`, da se push kasnije doda kao nov kanal, bez izmene poslova.
+- N-12 je samo u tasku 45, jer proba postoji tek uz plaćanje. Budilnik N-04 nije bio ni u jednom tasku, pa je dodat u D-LN.
+
+**Kako se proverava**
+- Testovi: kod nije menjan
+- Ručno: uporedi redosled u `TASKS.md` i `PROMPTOVI.md`
+
+**Detaljna lekcija:** nema nove, jer nema novog koda; obrazloženje je u [odluci 003](odluke/003-faze-projekta.md)
+
+**Moje beleške** *(popunjavam ja)*
+-
+
+---
+
 ### Korak 01d – Objašnjenja klasa i katalog koda
 **Datum:** 2026-12-28
 **Pravila iz specifikacije:** nema (dokumentacija)

@@ -5,6 +5,16 @@ Dremka – aplikacija za san, podoje i ishranu bebe (SR/EN).
 Backend: .NET 10, ASP.NET Core Web API, EF Core, PostgreSQL (Npgsql), ASP.NET Identity, MailKit, Hangfire.
 Specifikacija: `docs/spec.pdf`. Pravila imaju šifre (npr. BE-03, PL-12) i na njih se pozivaj u kodu i testovima.
 
+## Faze projekta
+Redosled je u `docs/TASKS.md`, obrazloženje u `docs/odluke/003-faze-projekta.md`. Brojevi taskova ne idu redom.
+- **A – Backend** (bez push-a i plaćanja): 01–26, 28a, 28b, 29–39b, 40, 49, 50, 52, 54a, 55, 56
+- **B – Web frontend** (Angular PWA + admin): F01–F11, F09b, F14
+- **C – Deploy 1:** 57a
+- **D – Mobilno, push i plaćanje:** F13, D-LN, 27, 28c, 54b, 41–48, 51, 53, F12
+- **E – Deploy 2 i objava:** 57b, P01–P16
+
+**Pravilo:** ne radi task iz kasnije faze dok prethodna nije završena, osim ako ti ja kažem. Ako task traži nešto iz kasnije faze, stani i pitaj me.
+
 ## Struktura
 - `src/Dremka.Domain` – entiteti i čista poslovna logika (bez EF-a i HTTP-a)
 - `src/Dremka.Application` – slučajevi korišćenja, validacija, interfejsi

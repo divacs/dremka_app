@@ -4,6 +4,8 @@
 
 Ako je agent negde zastao ili ti nešto nije jasno, piši mu slobodno u istoj sesiji („objasni mi…“, „promeni…“). Promptovi su početak razgovora, ne jedina poruka.
 
+Promptovi su poređani po fazama A–E, isto kao u `docs/TASKS.md`. Brojevi zato ne idu redom: **prati redosled u fajlu, a ne brojeve.**
+
 **Univerzalni prompt** (za bilo koji task, ako ti ne treba ovaj spisak):
 ```
 Uradi task XX iz docs/TASKS.md. Pročitaj pravila koja task navodi u docs/spec.pdf. Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo plan, pa čekaj odobrenje. Na kraju testovi, unos u DEVLOG i lekcija u docs/ucenje/.
@@ -26,7 +28,7 @@ Uradi task XX iz docs/TASKS.md. Pročitaj pravila koja task navodi u docs/spec.p
 
 ---
 
-# DEO 1 – BACKEND
+# FAZA A – BACKEND (bez push-a i plaćanja)
 
 ## Task 01 – Struktura rešenja
 
@@ -310,24 +312,14 @@ Gotovo kad: bira se savet višeg prioriteta.
 Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
 ```
 
-## Task 27 – Push notifikacije
+## Task 28a – Serverske notifikacije: mejl i u aplikaciji
 
 ```
-Uradi task 27 iz docs/TASKS.md: Push notifikacije.
-Šta treba: DeviceToken, FirebaseAdmin, tihi sati, limit.
-Pre plana pročitaj u docs/spec.pdf pravila PN-01 – PN-04, NT-01 – NT-04.
-FirebaseAdmin ključ ide u user-secrets. U testovima koristi lažni push sender.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
-## Task 28 – Serverske notifikacije
-
-```
-Uradi task 28 iz docs/TASKS.md: Serverske notifikacije.
-Šta treba: N-03, N-05 do N-16 kao Hangfire poslovi.
-Pre plana pročitaj u docs/spec.pdf deo specifikacije koji se odnosi na ovo.
-Gotovo kad: svaka ima test okidanja.
+Uradi task 28a iz docs/TASKS.md: Serverske notifikacije: mejl i u aplikaciji.
+Šta treba: N-03, N-05 – N-11 i N-13 – N-16 kao Hangfire poslovi, interfejs INotificationSender sa kanalima „mejl“ i „u aplikaciji“, tabela Notification, endpoint za listu i označavanje pročitanog.
+Pre plana pročitaj u docs/spec.pdf poglavlje 16.2 i pravila na koja se notifikacije pozivaju.
+Gotovo kad: svaka ima test okidanja, a nov kanal može da se doda bez izmene poslova.
+Posao samo odlučuje šta se šalje i kome, a kanali su odvojeni. U planu mi predloži koje notifikacije idu i mejlom, a koje samo u aplikaciju. Ne radi push (28c), N-12 (45) ni N-01, N-02 i N-04 (D-LN).
 
 Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
 ```
@@ -474,92 +466,10 @@ Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti,
 
 ```
 Uradi task 40 iz docs/TASKS.md: Paketi i prava.
-Šta treba: Plan, Entitlement, policy `Tier.*`, ograničenja besplatnog paketa.
+Šta treba: Plan, Entitlement, policy `Tier.*`, ograničenja besplatnog paketa, AppSetting Beta.AllUsersPlus (podrazumevano true).
 Pre plana pročitaj u docs/spec.pdf pravila PL-01 – PL-03, TN-01, TN-02.
-Gotovo kad: besplatna dobija 403, Plus 200.
-Prava paketa proveravaj preko policy autorizacije Tier.Basic / Tier.Plus. Jedini izvor istine je tabela Entitlement.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
-## Task 41 – RevenueCat API klijent
-
-```
-Uradi task 41 iz docs/TASKS.md: RevenueCat API klijent.
-Pre plana pročitaj u docs/spec.pdf pravila TN-04.
-Gotovo kad: test sa mock serverom prolazi.
-Koristi typed HttpClient i Strategy pattern (IBillingProvider). API ključ u user-secrets. Testovi sa lažnim HTTP serverom, bez pravih poziva.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
-## Task 42 – Webhook prijemnik
-
-```
-Uradi task 42 iz docs/TASKS.md: Webhook prijemnik.
-Šta treba: BillingEvent, idempotentnost.
-Pre plana pročitaj u docs/spec.pdf pravila TN-07.
-Gotovo kad: isti događaj 2× = jedna obrada.
-Inbox pattern: webhook samo proveri potpis, upiše događaj i odmah vrati 200; obrada ide kroz Hangfire. Isti događaj dvaput mora da bude obrađen tačno jednom.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
-## Task 43 – Ažuriranje prava
-
-```
-Uradi task 43 iz docs/TASKS.md: Ažuriranje prava.
-Šta treba: stanja trial/active/grace/canceled/expired/lifetime.
-Pre plana pročitaj u docs/spec.pdf pravila TN-09, PL-12, PL-12a, PL-14.
-Stanja pretplate napravi kao mašinu stanja sa testom za svaki prelaz.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
-## Task 44 – Noćna provera
-
-```
-Uradi task 44 iz docs/TASKS.md: Noćna provera.
-Pre plana pročitaj u docs/spec.pdf pravila TN-08.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
-## Task 45 – Proba ističe
-
-```
-Uradi task 45 iz docs/TASKS.md: Proba ističe.
-Šta treba: N-12 + mejl.
-Pre plana pročitaj u docs/spec.pdf pravila PL-07.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
-## Task 46 – Upravljanje pretplatom
-
-```
-Uradi task 46 iz docs/TASKS.md: Upravljanje pretplatom.
-Šta treba: link ka prodavnici / Paddle portalu.
-Pre plana pročitaj u docs/spec.pdf pravila PL-13.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
-## Task 47 – Brisanje naloga i pretplata
-
-```
-Uradi task 47 iz docs/TASKS.md: Brisanje naloga i pretplata.
-Pre plana pročitaj u docs/spec.pdf pravila PL-18, AD-07.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
-## Task 48 – Istek i vraćanje na besplatno
-
-```
-Uradi task 48 iz docs/TASKS.md: Istek i vraćanje na besplatno.
-Pre plana pročitaj u docs/spec.pdf pravila PL-15, PL-16.
-Gotovo kad: ništa se ne briše.
+Gotovo kad: uz isključen Beta.AllUsersPlus besplatna dobija 403, a Plus 200; uz uključen svi dobijaju 200.
+Prava paketa proveravaj preko policy autorizacije Tier.Basic / Tier.Plus. Jedini izvor istine je tabela Entitlement, osim dok je Beta.AllUsersPlus uključen: tada svi korisnici imaju Plus. Prekidač proveravaj na jednom mestu i ne upisuj Plus u Entitlement, da gašenje u fazi D ne traži izmenu koda ni podataka. Testiraj oba stanja. Kupovina i RevenueCat nisu deo ovog taska.
 
 Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
 ```
@@ -584,16 +494,6 @@ Admin ne sme da vidi podatke o bebama ni beleške, samo podatke o nalogu i pretp
 Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
 ```
 
-## Task 51 – Admin: poklon pretplata
-
-```
-Uradi task 51 iz docs/TASKS.md: Admin: poklon pretplata.
-Šta treba: preko RevenueCat promotivnog prava.
-Pre plana pročitaj u docs/spec.pdf pravila AD-05.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
 ## Task 52 – Admin: sadržaj
 
 ```
@@ -604,20 +504,14 @@ Pre plana pročitaj u docs/spec.pdf pravila AD-14, AD-15, MR-11.
 Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
 ```
 
-## Task 53 – Admin: paketi, cene, promo kodovi
+## Task 54a – Admin: slanje poruka mejlom i u aplikaciji
 
 ```
-Uradi task 53 iz docs/TASKS.md: Admin: paketi, cene, promo kodovi.
-Pre plana pročitaj u docs/spec.pdf pravila AD-09 – AD-13.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
-## Task 54 – Admin: slanje poruka
-
-```
-Uradi task 54 iz docs/TASKS.md: Admin: slanje poruka.
-Pre plana pročitaj u docs/spec.pdf pravila AD-16 – AD-24.
+Uradi task 54a iz docs/TASKS.md: Admin: slanje poruka mejlom i u aplikaciji.
+Šta treba: grupe primalaca, tekst SR/EN, pregled i test poruka, zakazivanje, ograničenje broja poruka, odjava, statistika.
+Pre plana pročitaj u docs/spec.pdf pravila AD-16 – AD-19, AD-21 – AD-23. Delove o push-u preskoči, oni su u 54b.
+Gotovo kad: poruka stiže izabranoj grupi mejlom i u aplikaciju, a odjavljene ne dobijaju novosti.
+Koristi INotificationSender i tabelu Notification iz taska 28a. Slanje ide kroz Hangfire, u grupama.
 
 Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
 ```
@@ -627,6 +521,7 @@ Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti,
 ```
 Uradi task 55 iz docs/TASKS.md: Admin: pregled brojki.
 Pre plana pročitaj u docs/spec.pdf deo specifikacije koji se odnosi na ovo.
+Plaćanje još ne postoji: brojke o pretplatama računaj iz tabele Entitlement, a ono što traži naplatu ostavi za fazu D i navedi u planu.
 
 Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
 ```
@@ -642,22 +537,11 @@ Pre početka proveri licencu QuestPDF i napiši mi šta piše, pa tek onda nasta
 Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
 ```
 
-## Task 57 – Deploy
-
-```
-Uradi task 57 iz docs/TASKS.md: Deploy.
-Šta treba: Docker, GitHub Actions, test okruženje u EU, dnevni backup.
-Pre plana pročitaj u docs/spec.pdf pravila BR-03.
-Tajne idu u GitHub Secrets i promenljive okruženja. U planu mi objasni ceo tok: build, testovi, Docker image, deploy, backup.
-
-Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
 ---
 
-# DEO 2 – FRONTEND
+# FAZA B – WEB FRONTEND (Angular PWA + admin)
 
-Frontend počinje tek kad je ceo backend gotov.
+Počinje kad je faza A gotova.
 
 ## Task F01
 
@@ -682,6 +566,7 @@ Prati AGENTS.md. Prvo plan (komponente, servisi, rute), pa čekaj odobrenje. Na 
 
 ```
 Uradi task F03 iz docs/TASKS.md: Ekran „Danas“: linija dana, predviđanje, brza dugmad, noćni režim.
+Dodaj i listu obaveštenja iz taska 28a (pročitano/nepročitano). N-01 i N-02 prikazuj samo u otvorenoj aplikaciji, na osnovu predviđanja; bez web push-a.
 Ekrane pravi prema dizajnu (poslaću ti sliku ili opis ekrana). Backend endpointi već postoje; proveri ih u Swaggeru i koristi postojeće DTO-ove. Svi tekstovi idu kroz Transloco (SR i EN).
 
 Prati AGENTS.md. Prvo plan (komponente, servisi, rute), pa čekaj odobrenje. Na kraju: ng build i testovi prolaze, unos u DEVLOG i lekcija u docs/ucenje/.
@@ -768,6 +653,202 @@ Ekrane pravi prema dizajnu (poslaću ti sliku ili opis ekrana). Backend endpoint
 Prati AGENTS.md. Prvo plan (komponente, servisi, rute), pa čekaj odobrenje. Na kraju: ng build i testovi prolaze, unos u DEVLOG i lekcija u docs/ucenje/.
 ```
 
+## Task F14
+
+```
+Uradi task F14 iz docs/TASKS.md: Admin panel (posebna Angular aplikacija).
+Ekrani za poklon pretplatu (51), pakete i cene (53) i push poruke (54b) dolaze u fazi D.
+Ekrane pravi prema dizajnu (poslaću ti sliku ili opis ekrana). Backend endpointi već postoje; proveri ih u Swaggeru i koristi postojeće DTO-ove. Svi tekstovi idu kroz Transloco (SR i EN).
+
+Prati AGENTS.md. Prvo plan (komponente, servisi, rute), pa čekaj odobrenje. Na kraju: ng build i testovi prolaze, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+---
+
+# FAZA C – DEPLOY 1
+
+Počinje kad je faza B gotova. Pre prvih pravih korisnica završi P14 i P15.
+
+## Task 57a – Deploy 1: API i web
+
+```
+Uradi task 57a iz docs/TASKS.md: Deploy 1: API i web.
+Šta treba: Docker, GitHub Actions, test i produkciono okruženje u EU za API, web i admin panel, dnevni backup, HTTPS, praćenje grešaka.
+Pre plana pročitaj u docs/spec.pdf pravila BR-03.
+Gotovo kad: merge u master objavljuje na test, produkcija ide uz ručnu potvrdu, a vraćanje baze iz backup-a je isprobano.
+Tajne idu u GitHub Secrets i promenljive okruženja. U planu mi objasni ceo tok: build, testovi, Docker image, migracije, deploy, backup. Predloži hosting i alat za praćenje grešaka, sa cenama. U logove i alat za greške ne smeju da idu podaci o bebama. Ne otvaraj naloge i ne objavljuj ništa bez moje potvrde.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+---
+
+# FAZA D – MOBILNO, PUSH I PLAĆANJE
+
+Počinje kad je faza C gotova. Pre toga pokreni ručne korake P01 – P12.
+
+## Task F13
+
+```
+Uradi task F13 iz docs/TASKS.md: Capacitor: iOS i Android build.
+Lokalne podsetnike (D-LN) i push (27) ne radi u ovom tasku.
+Gotovo kad: aplikacija radi na iPhone-u i Androidu.
+Ekrane pravi prema dizajnu (poslaću ti sliku ili opis ekrana). Backend endpointi već postoje; proveri ih u Swaggeru i koristi postojeće DTO-ove. Svi tekstovi idu kroz Transloco (SR i EN).
+
+Prati AGENTS.md. Prvo plan (komponente, servisi, rute), pa čekaj odobrenje. Na kraju: ng build i testovi prolaze, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task D-LN – Lokalni podsetnici za san
+
+```
+Uradi task D-LN iz docs/TASKS.md: Lokalni podsetnici za san.
+Šta treba: Capacitor Local Notifications za N-01, N-02 i budilnik N-04, i za N-03 i N-05 koje na telefonu preuzima od servera. Podsetnike zakazuje telefon i rade bez interneta.
+Pre plana pročitaj u docs/spec.pdf poglavlje 16.2 i pravila NT-01, NT-03, NT-04, PD-08, PD-10, PZ-06, BE-04, PN-01.
+Gotovo kad: podsetnik stiže bez interneta, a novi zapis sna poništava stari i zakazuje sledeći.
+Tihi sati važe za sve osim N-04 i N-05. U planu objasni ograničenja iOS-a i Androida (broj zakazanih notifikacija, dozvola za tačno vreme, zvuk budilnika) i šta se dešava kad drugi staratelj zabeleži san dok telefon nema internet. Na webu sve ostaje u aplikaciji. Tekstovi idu kroz Transloco (SR i EN).
+
+Prati AGENTS.md. Prvo plan (komponente, servisi, rute), pa čekaj odobrenje. Na kraju: ng build i testovi prolaze, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 27 – Push notifikacije
+
+```
+Uradi task 27 iz docs/TASKS.md: Push notifikacije.
+Šta treba: DeviceToken, FirebaseAdmin (FCM), tihi sati, limit, i registracija uređaja u Capacitor aplikaciji.
+Pre plana pročitaj u docs/spec.pdf pravila PN-01 – PN-04, NT-01 – NT-04.
+Gotovo kad: probna poruka stiže na iPhone i Android, a u tihim satima se ne šalje.
+FirebaseAdmin ključ ide u user-secrets. U testovima koristi lažni push sender.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 28c – Push kanal za serverske notifikacije
+
+```
+Uradi task 28c iz docs/TASKS.md: Push kanal za serverske notifikacije.
+Šta treba: nova implementacija INotificationSender preko push servisa iz taska 27, registrovana kao treći kanal.
+Pre plana pročitaj u docs/spec.pdf pravila NT-01 – NT-04, PN-03, PN-04.
+Gotovo kad: push stiže, a nijedan posao iz 28a nije menjan.
+N-03 i N-05 ne šalji kao push, jer ih na telefonu zakazuje D-LN. Ako moraš da menjaš neki posao iz 28a, stani i objasni mi zašto. U testovima koristi lažni push sender.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 54b – Admin: slanje push poruka
+
+```
+Uradi task 54b iz docs/TASKS.md: Admin: slanje push poruka.
+Šta treba: push kao treći kanal za admin poruke, tihi sati, statistika za push, otvaranje ekrana na dodir, i izbor kanala na ekranu u admin panelu (Angular).
+Pre plana pročitaj u docs/spec.pdf pravila AD-18, AD-20, AD-21, AD-23, AD-24, NT-01, PN-04.
+Gotovo kad: poruka zakazana u tihim satima stiže posle njih.
+Nadogradi 54a i push kanal iz 28c, bez drugog toka slanja. U testovima koristi lažni push sender.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 41 – RevenueCat API klijent
+
+```
+Uradi task 41 iz docs/TASKS.md: RevenueCat API klijent.
+Pre plana pročitaj u docs/spec.pdf pravila TN-04.
+Gotovo kad: test sa mock serverom prolazi.
+Koristi typed HttpClient i Strategy pattern (IBillingProvider). API ključ u user-secrets. Testovi sa lažnim HTTP serverom, bez pravih poziva.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 42 – Webhook prijemnik
+
+```
+Uradi task 42 iz docs/TASKS.md: Webhook prijemnik.
+Šta treba: BillingEvent, idempotentnost.
+Pre plana pročitaj u docs/spec.pdf pravila TN-07.
+Gotovo kad: isti događaj 2× = jedna obrada.
+Inbox pattern: webhook samo proveri potpis, upiše događaj i odmah vrati 200; obrada ide kroz Hangfire. Isti događaj dvaput mora da bude obrađen tačno jednom.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 43 – Ažuriranje prava
+
+```
+Uradi task 43 iz docs/TASKS.md: Ažuriranje prava.
+Šta treba: stanja trial/active/grace/canceled/expired/lifetime.
+Pre plana pročitaj u docs/spec.pdf pravila TN-09, PL-12, PL-12a, PL-14.
+Stanja pretplate napravi kao mašinu stanja sa testom za svaki prelaz.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 44 – Noćna provera
+
+```
+Uradi task 44 iz docs/TASKS.md: Noćna provera.
+Pre plana pročitaj u docs/spec.pdf pravila TN-08.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 45 – Proba ističe
+
+```
+Uradi task 45 iz docs/TASKS.md: Proba ističe.
+Šta treba: N-12 + mejl.
+Pre plana pročitaj u docs/spec.pdf pravila PL-07.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 46 – Upravljanje pretplatom
+
+```
+Uradi task 46 iz docs/TASKS.md: Upravljanje pretplatom.
+Šta treba: link ka prodavnici / Paddle portalu.
+Pre plana pročitaj u docs/spec.pdf pravila PL-13.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 47 – Brisanje naloga i pretplata
+
+```
+Uradi task 47 iz docs/TASKS.md: Brisanje naloga i pretplata.
+Pre plana pročitaj u docs/spec.pdf pravila PL-18, AD-07.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 48 – Istek i vraćanje na besplatno
+
+```
+Uradi task 48 iz docs/TASKS.md: Istek i vraćanje na besplatno.
+Pre plana pročitaj u docs/spec.pdf pravila PL-15, PL-16.
+Gotovo kad: ništa se ne briše.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 51 – Admin: poklon pretplata
+
+```
+Uradi task 51 iz docs/TASKS.md: Admin: poklon pretplata.
+Šta treba: preko RevenueCat promotivnog prava.
+Pre plana pročitaj u docs/spec.pdf pravila AD-05.
+Napravi i ekran u admin panelu (Angular, iz taska F14). Tekstovi idu kroz Transloco (SR i EN).
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Task 53 – Admin: paketi, cene, promo kodovi
+
+```
+Uradi task 53 iz docs/TASKS.md: Admin: paketi, cene, promo kodovi.
+Pre plana pročitaj u docs/spec.pdf pravila AD-09 – AD-13.
+Napravi i ekran u admin panelu (Angular, iz taska F14). Tekstovi idu kroz Transloco (SR i EN).
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
 ## Task F12
 
 ```
@@ -777,26 +858,24 @@ Ekrane pravi prema dizajnu (poslaću ti sliku ili opis ekrana). Backend endpoint
 Prati AGENTS.md. Prvo plan (komponente, servisi, rute), pa čekaj odobrenje. Na kraju: ng build i testovi prolaze, unos u DEVLOG i lekcija u docs/ucenje/.
 ```
 
-## Task F13
-
-```
-Uradi task F13 iz docs/TASKS.md: Capacitor: iOS i Android build, lokalne i push notifikacije.
-Ekrane pravi prema dizajnu (poslaću ti sliku ili opis ekrana). Backend endpointi već postoje; proveri ih u Swaggeru i koristi postojeće DTO-ove. Svi tekstovi idu kroz Transloco (SR i EN).
-
-Prati AGENTS.md. Prvo plan (komponente, servisi, rute), pa čekaj odobrenje. Na kraju: ng build i testovi prolaze, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
-## Task F14
-
-```
-Uradi task F14 iz docs/TASKS.md: Admin panel (posebna Angular aplikacija).
-Ekrane pravi prema dizajnu (poslaću ti sliku ili opis ekrana). Backend endpointi već postoje; proveri ih u Swaggeru i koristi postojeće DTO-ove. Svi tekstovi idu kroz Transloco (SR i EN).
-
-Prati AGENTS.md. Prvo plan (komponente, servisi, rute), pa čekaj odobrenje. Na kraju: ng build i testovi prolaze, unos u DEVLOG i lekcija u docs/ucenje/.
-```
-
 ---
 
-# DEO 3 – PRE OBJAVE
+# FAZA E – DEPLOY 2 I OBJAVA
+
+Počinje kad je faza D gotova.
+
+## Task 57b – Deploy 2: mobilno i plaćanje
+
+```
+Uradi task 57b iz docs/TASKS.md: Deploy 2: mobilno i plaćanje.
+Šta treba: potpisani iOS i Android build kroz GitHub Actions, produkcioni ključevi (Firebase, RevenueCat, Paddle), webhook na produkciji, gašenje Beta.AllUsersPlus na produkciji (na testu se gasi već u fazi D).
+Pre plana pročitaj u docs/spec.pdf pravila TN-04 – TN-08, PN-03 i odluku docs/odluke/003-faze-projekta.md.
+Gotovo kad: build stiže u TestFlight i Google Play interno testiranje, a probni događaj iz RevenueCat-a obrađen je na produkciji.
+Nadogradi tok iz 57a. Ključevi za potpisivanje idu samo u GitHub Secrets. Beta.AllUsersPlus se gasi promenom u bazi, bez izmene koda; u planu napiši kada se gasi i šta tada vide postojeće korisnice. Ništa ne objavljuj bez moje potvrde.
+
+Prati AGENTS.md i docs/ucenje/00-arhitektura.md. Prvo mi pokaži plan (entiteti, endpointi, fajlovi, testovi), pa sačekaj moje odobrenje. Svako pravilo iz specifikacije mora imati test sa šifrom u nazivu. Na kraju: dotnet test prolazi, unos u DEVLOG i lekcija u docs/ucenje/.
+```
+
+## Ručni koraci P01–P16
 
 Ovo radiš ručno, bez agenta (spisak P01–P16 je u docs/TASKS.md). Agent ti može pomoći da proveriš podešavanja, ali naloge i ugovore otvaraš ti.
