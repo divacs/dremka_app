@@ -1,4 +1,4 @@
-﻿# Pravi docs/ucenje/Dremka-lekcije.pdf (sve lekcije i intervju) i docs/Dremka-intervju.pdf (samo intervju).
+﻿# Pravi docs/ucenje/Dremka-lekcije.pdf (sve lekcije, katalog koda i intervju) i docs/Dremka-intervju.pdf (samo intervju).
 # Pokretanje: powershell -ExecutionPolicy Bypass -File tools/lessons-pdf.ps1
 # Fajl mora ostati UTF-8 sa BOM-om, inače PowerShell 5.1 pogrešno čita naša slova.
 param(
@@ -107,12 +107,15 @@ try {
 
     # Ordinal: 00 mora biti pre 00a. Sort-Object prati pravila jezika i može da zanemari crticu.
     [string[]]$names = Get-ChildItem -LiteralPath $lessonsDir -Filter '*.md' |
-        Where-Object { $_.Name -notin 'README.md', '000-sablon.md' } |
+        Where-Object { $_.Name -notin 'README.md', '000-sablon.md', 'KATALOG-KODA.md' } |
         ForEach-Object { $_.Name }
     [Array]::Sort($names, [StringComparer]::Ordinal)
 
     $files = @(Join-Path $lessonsDir 'README.md')
     $files += $names | ForEach-Object { Join-Path $lessonsDir $_ }
+    $catalog = Join-Path $lessonsDir 'KATALOG-KODA.md'
+    if (-not (Test-Path -LiteralPath $catalog)) { throw "Nedostaje katalog koda: $catalog" }
+    $files += $catalog
     $interview = Join-Path $root 'docs\INTERVJU.md'
     $files += $interview
 

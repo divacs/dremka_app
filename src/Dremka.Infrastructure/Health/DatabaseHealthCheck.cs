@@ -6,6 +6,7 @@ namespace Dremka.Infrastructure.Health;
 /// <summary>Proverava da baza stvarno odgovara na upit, ne samo da je port otvoren.</summary>
 internal sealed class DatabaseHealthCheck(NpgsqlDataSource dataSource) : IHealthCheck
 {
+    /// <summary>Šalje <c>SELECT 1</c> i vraća Healthy ako baza odgovori.</summary>
     public async Task<HealthCheckResult> CheckHealthAsync(
         HealthCheckContext context,
         CancellationToken cancellationToken = default)

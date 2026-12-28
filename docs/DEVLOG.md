@@ -4,6 +4,40 @@ Najnoviji unos je uvek na vrhu. Claude dodaje unos posle svakog taska, a ja posl
 
 ---
 
+### Korak 01d – Objašnjenja klasa i katalog koda
+**Datum:** 2026-12-28
+**Pravila iz specifikacije:** nema (dokumentacija)
+
+**Šta je urađeno**
+- Lekcija 01 ima deo 3a „Svaka klasa i metoda“ za sav postojeći kod, a isti deo je dodat i u šablon.
+- Novi `KATALOG-KODA.md` daje kratak pregled svih klasa po slojevima i tabelu „Ko koga zove“.
+- `AGENTS.md` traži oba dokumenta na kraju svakog taska.
+- Dodato je 16 XML komentara u `src/`; logika nije menjana.
+- PDF skripta uključuje katalog između lekcija i intervjua.
+
+**Kako radi (jednostavno objašnjeno)**
+Katalog služi za brzu pretragu po imenu klase, a lekcija za detalje: ko klasu koristi, kako se registruje i kada vraća grešku.
+
+**Važni fajlovi**
+- `docs/ucenje/KATALOG-KODA.md` – pregled svih klasa (samo lokalno)
+- `docs/ucenje/01-struktura-resenja.md` – detaljni opisi (samo lokalno)
+- `tools/lessons-pdf.ps1` – redosled dokumenata u PDF-u
+
+**Tehničke odluke i zašto**
+- Novi deo ima broj 3a, da se brojevi ostalih delova i postojeća upućivanja ne promene.
+- Skripta izričito dodaje katalog i prijavljuje grešku ako ga nema, umesto da se oslanja na abecedni red.
+
+**Kako se proverava**
+- Testovi: `dotnet test` (12 testova)
+- Ručno: `powershell -ExecutionPolicy Bypass -File tools/lessons-pdf.ps1`; katalog je u PDF-u posle lekcije 01, a pre intervjua
+
+**Detaljna lekcija:** [01-struktura-resenja.md](ucenje/01-struktura-resenja.md) (deo 3a), [KATALOG-KODA.md](ucenje/KATALOG-KODA.md)
+
+**Moje beleške** *(popunjavam ja)*
+-
+
+---
+
 ### Korak 01c – Sitne popravke posle pregleda
 **Datum:** 2026-12-27
 **Pravila iz specifikacije:** nema (tehnička osnova)

@@ -6,10 +6,12 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Dremka.Infrastructure;
 
+/// <summary>Registruje bazu, sat i ostale tehničke servise.</summary>
 public static class DependencyInjection
 {
     private const string ConnectionStringName = "Database";
 
+    /// <summary>Dodaje Infrastructure sloj. Baca izuzetak ako nema konekcionog stringa za bazu.</summary>
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString(ConnectionStringName);
